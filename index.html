@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GaneshKumar G · colorful animation</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b0c1a 0%, #1a1e2f 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* main card – glassmorphism + neon glow */
+    .card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(20, 25, 45, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3.5rem 3.5rem 3.5rem 3.5rem;
+      padding: 2.8rem 2.5rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 220, 100, 0.2);
+      transition: box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .card:hover {
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.9), 0 0 0 3px rgba(255, 200, 50, 0.3);
+    }
+
+    /* =====  ANIMATED TEXT (STYLISH) ===== */
+    .name-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .animated-name {
+      font-size: 4.2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #feda75, #fa9e1b, #f6a7e0, #b983ff, #6dd5ed, #feda75);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 6s ease-in-out infinite alternate;
+      text-shadow: 0 0 18px rgba(255, 200, 100, 0.3);
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .animated-name:hover {
+      transform: scale(1.02) rotate(-0.5deg);
+      text-shadow: 0 0 35px rgba(255, 215, 0, 0.7);
+    }
+
+    .surname-glow {
+      font-size: 4.2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb, #f6d5f7, #a1c4fd, #c2e9fb);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 5s ease-in-out infinite alternate-reverse;
+      display: inline-block;
+      text-shadow: 0 0 25px rgba(180, 130, 255, 0.5);
+    }
+
+    /* dot separator animation */
+    .dot-pulse {
+      display: inline-block;
+      font-size: 4rem;
+      font-weight: 900;
+      color: #facc15;
+      animation: pulseDot 1.6s infinite;
+      margin: 0 0.1rem;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseDot {
+      0% { opacity: 0.3; transform: scale(0.8); text-shadow: 0 0 5px #fbbf24; }
+      50% { opacity: 1; transform: scale(1.2); text-shadow: 0 0 25px #f59e0b, 0 0 45px #facc15; }
+      100% { opacity: 0.3; transform: scale(0.8); text-shadow: 0 0 5px #fbbf24; }
+    }
+
+    /* subtitle */
+    .subtitle {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: rgba(255, 255, 240, 0.85);
+      letter-spacing: 2px;
+      background: rgba(255, 215, 0, 0.08);
+      display: inline-block;
+      padding: 0.35rem 2.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      margin-bottom: 1.8rem;
+      box-shadow: 0 0 20px rgba(255, 200, 50, 0.1);
+    }
+
+    .subtitle i {
+      color: #fcd34d;
+      margin-right: 8px;
+    }
+
+    /* colorful tagline */
+    .tagline {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin: 1.5rem 0 2rem;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+      color: #d1d5e6;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .tag i {
+      margin-right: 6px;
+      color: #facc15;
+    }
+
+    .tag:nth-child(1) { border-color: #facc1550; }
+    .tag:nth-child(2) { border-color: #60a5fa60; }
+    .tag:nth-child(3) { border-color: #a78bfa60; }
+    .tag:nth-child(4) { border-color: #34d39960; }
+
+    .tag:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 215, 0, 0.08);
+      border-color: #facc15;
+      color: #fff;
+    }
+
+    /* profile + link */
+    .profile-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      margin: 2rem 0 1.2rem;
+    }
+
+    .avatar-icon {
+      font-size: 3.2rem;
+      color: #fcd34d;
+      filter: drop-shadow(0 0 15px #fbbf2450);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    .link-portfolio {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      padding: 0.7rem 2.2rem 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0b0d1a;
+      text-decoration: none;
+      box-shadow: 0 6px 0 #b45309, 0 12px 30px rgba(251, 191, 36, 0.3);
+      transition: all 0.15s ease;
+      border: 1px solid #fde68a;
+      letter-spacing: 0.5px;
+      transform: scale(1);
+    }
+
+    .link-portfolio i {
+      font-size: 1.5rem;
+      transition: transform 0.2s;
+    }
+
+    .link-portfolio:hover {
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 8px 0 #b45309, 0 20px 40px rgba(251, 191, 36, 0.5);
+      background: linear-gradient(145deg, #fcd34d, #f59e0b);
+      color: #000;
+    }
+
+    .link-portfolio:active {
+      transform: scale(0.97) translateY(4px);
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    /* colorful badges / mini social */
+    .badge-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .badge {
+      background: rgba(30, 35, 60, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge i {
+      color: #facc15;
+    }
+
+    .badge:nth-child(1) i { color: #facc15; }
+    .badge:nth-child(2) i { color: #60a5fa; }
+    .badge:nth-child(3) i { color: #a78bfa; }
+    .badge:nth-child(4) i { color: #34d399; }
+
+    .badge:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: #facc1560;
+      color: #f1f5f9;
+      transform: scale(1.05);
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      .card { padding: 1.8rem 1.2rem; border-radius: 2.5rem; }
+      .animated-name, .surname-glow { font-size: 2.8rem; }
+      .dot-pulse { font-size: 2.8rem; }
+      .subtitle { font-size: 1rem; padding: 0.25rem 1.2rem; }
+      .link-portfolio { font-size: 1rem; padding: 0.5rem 1.5rem; }
+      .tagline { gap: 0.4rem; }
+    }
+
+    @media (max-width: 430px) {
+      .animated-name, .surname-glow { font-size: 2.2rem; }
+      .dot-pulse { font-size: 2rem; }
+    }
+
+    /* extra sparkle */
+    .sparkle {
+      position: relative;
+    }
+
+    .sparkle::after {
+      content: "✨";
+      position: absolute;
+      right: -28px;
+      top: -12px;
+      font-size: 1.6rem;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0.2; transform: rotate(0deg) scale(0.6); }
+      50% { opacity: 1; transform: rotate(20deg) scale(1.2); }
+      100% { opacity: 0.2; transform: rotate(0deg) scale(0.6); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ==== NAME with colorful animation ==== -->
+  <div class="name-wrapper">
+    <span class="animated-name">GANESHKUMAR</span>
+    <span class="dot-pulse">•</span>
+    <span class="surname-glow">G</span>
+  </div>
+
+  <!-- subtitle with icon -->
+  <div class="subtitle">
+    <i class="fas fa-code"></i>  style · animate · build
+  </div>
+
+  <!-- tagline / colorful chips -->
+  <div class="tagline">
+    <span class="tag"><i class="fas fa-graduation-cap"></i> Computer Science</span>
+    <span class="tag"><i class="fas fa-brain"></i> AI Enthusiast</span>
+    <span class="tag"><i class="fas fa-laptop-code"></i> Full-Stack</span>
+    <span class="tag"><i class="fas fa-robot"></i> Voice AI</span>
+  </div>
+
+  <!-- Profile + link (touch → go to portfolio) -->
+  <div class="profile-row">
+    <span class="avatar-icon"><i class="fas fa-user-astronaut"></i></span>
+    <a href="https://ganeshkumar619.github.io/GK./" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="link-portfolio">
+      <i class="fas fa-link"></i>  touch → portfolio
+    </a>
+    <span style="font-size: 1.8rem; color: #fcd34d; opacity: 0.3;">|</span>
+    <span style="color: #a5b4d0; font-weight: 300; font-size: 0.9rem;">
+      <i class="fas fa-hand-pointer" style="color: #facc15;"></i>  tap & explore
+    </span>
+  </div>
+
+  <!-- mini colorful badges (skills / achievements) -->
+  <div class="badge-group">
+    <span class="badge"><i class="fas fa-star"></i> 150+ LeetCode</span>
+    <span class="badge"><i class="fab fa-python"></i> 5⭐ Python</span>
+    <span class="badge"><i class="fas fa-crown"></i> AI Buildathon</span>
+    <span class="badge"><i class="fas fa-project-diagram"></i> 6+ repos</span>
+  </div>
+
+  <!-- tiny footer note with animation -->
+  <div style="margin-top: 1.8rem; font-size: 0.8rem; color: #7a86a8; letter-spacing: 1px; border-top: 1px solid rgba(255,215,0,0.08); padding-top: 1.2rem;">
+    <i class="fas fa-meteor" style="color: #facc15; margin-right: 6px;"></i> 
+    <span style="background: linear-gradient(90deg, #facc15, #a78bfa, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600;">
+      GANESHKUMAR G
+    </span> 
+    · colorful animation · 2026
+  </div>
+
+</div>
+
+<!-- small extra sparkle effect (just for fun) -->
+<script>
+  (function() {
+    // tiny sparkle trail on click/touch (optional)
+    document.querySelector('.card').addEventListener('click', function(e) {
+      const spark = document.createElement('span');
+      spark.innerHTML = '✦';
+      spark.style.position = 'absolute';
+      spark.style.left = e.clientX - 10 + 'px';
+      spark.style.top = e.clientY - 10 + 'px';
+      spark.style.fontSize = '2rem';
+      spark.style.color = '#facc15';
+      spark.style.pointerEvents = 'none';
+      spark.style.zIndex = '999';
+      spark.style.transition = 'all 0.6s ease-out';
+      spark.style.opacity = '1';
+      spark.style.transform = 'scale(1)';
+      document.body.appendChild(spark);
+      setTimeout(() => {
+        spark.style.opacity = '0';
+        spark.style.transform = 'scale(2.5) rotate(40deg)';
+        spark.style.filter = 'blur(4px)';
+      }, 20);
+      setTimeout(() => spark.remove(), 700);
+    });
+  })();
+</script>
+
+</body>
+</html>
